@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Prediction record #{{ record.id }}{% endblock %}
+{% block content %}
+<section class="panel">
+  <p class="eyebrow">PREDICTION RECORD #{{ record.id }}</p><h1>Prediction details</h1>
+  <div class="result-category {{ record.predicted_category|lower }}">{{ record.predicted_category }}</div>
+  <p class="muted">Created: {{ record.created_at }}</p>
+  <dl class="details-grid">
+    <dt>Study hours per day</dt><dd>{{ record.study_hours }}</dd>
+    <dt>Attendance</dt><dd>{{ record.attendance_percentage }}%</dd>
+    <dt>Previous exam marks</dt><dd>{{ record.previous_exam_marks }}</dd>
+    <dt>Assignment completion</dt><dd>{{ record.assignment_completion }}%</dd>
+  </dl>
+  <a class="button secondary" href="{{ url_for('history') }}">Back to history</a>
+</section>
+{% endblock %}

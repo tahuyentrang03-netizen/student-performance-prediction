@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Prediction history{% endblock %}
+{% block content %}
+<section class="intro"><p class="eyebrow">SAVED RECORDS</p><h1>Prediction history</h1><p>The most recent 100 predictions are shown below.</p></section>
+<section class="panel table-panel">
+  {% if records %}
+  <div class="table-wrap"><table>
+    <thead><tr><th>ID</th><th>Date</th><th>Study hours</th><th>Attendance</th><th>Exam marks</th><th>Assignments</th><th>Prediction</th><th></th></tr></thead>
+    <tbody>{% for record in records %}<tr><td>{{ record.id }}</td><td>{{ record.created_at }}</td><td>{{ record.study_hours }}</td><td>{{ record.attendance_percentage }}%</td><td>{{ record.previous_exam_marks }}</td><td>{{ record.assignment_completion }}%</td><td><span class="tag {{ record.predicted_category|lower }}">{{ record.predicted_category }}</span></td><td><a href="{{ url_for('prediction_detail', prediction_id=record.id) }}">View</a></td></tr>{% endfor %}</tbody>
+  </table></div>
+  {% else %}<p>No predictions have been saved yet.</p>{% endif %}
+</section>
+{% endblock %}

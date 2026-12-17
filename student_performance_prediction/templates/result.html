@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Prediction result{% endblock %}
+{% block content %}
+<section class="panel result-panel">
+  <p class="eyebrow">PREDICTION RESULT · RECORD #{{ prediction_id }}</p>
+  <h1>Predicted category</h1>
+  <div class="result-category {{ prediction|lower }}">{{ prediction }}</div>
+  <h2>Submitted information</h2>
+  <dl class="details-grid">
+    <dt>Study hours per day</dt><dd>{{ values.study_hours }}</dd>
+    <dt>Attendance</dt><dd>{{ values.attendance_percentage }}%</dd>
+    <dt>Previous exam marks</dt><dd>{{ values.previous_exam_marks }}</dd>
+    <dt>Assignment completion</dt><dd>{{ values.assignment_completion }}%</dd>
+  </dl>
+  <div class="actions"><a class="button" href="{{ url_for('index') }}">New prediction</a><a class="button secondary" href="{{ url_for('history') }}">View history</a></div>
+  <p class="notice">This result is a model estimate, not a judgement of a student's ability or future outcomes.</p>
+</section>
+{% endblock %}
